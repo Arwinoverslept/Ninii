@@ -1,0 +1,16 @@
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 6; }
+.confetti span {
+  position: absolute;
+  top: -20px;
+  border-radius: 1px;
+  opacity: 0;
+  will-change: transform;
+  animation: confetti-fall 4s cubic-bezier(0.3, 0.4, 0.5, 1) forwards;
+}
+.confetti span.round { border-radius: 50%; }
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 105vh, 0) rotate(var(--spin)); }
+}
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }

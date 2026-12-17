@@ -1,0 +1,69 @@
+.gallery {
+  position: relative;
+  padding: clamp(5rem, 14vw, 8rem) 0 clamp(5rem, 14vw, 9rem);
+  background-image: radial-gradient(rgb(156 98 107 / 0.16) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+.gallery__rows {
+  display: grid;
+  gap: clamp(2rem, 7vw, 3.5rem);
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+}
+.g-row { position: relative; display: flex; align-items: flex-start; }
+.g-item { position: relative; }
+.g-item .polaroid { width: 100%; }
+
+.solo-l .g-item { width: 78%; margin-left: 2%; }
+.solo-r { justify-content: flex-end; }
+.solo-r .g-item { width: 72%; margin-right: 2%; }
+.solo-c { justify-content: center; }
+.solo-c .g-item { width: 84%; }
+.pair, .pair-b { justify-content: space-between; gap: 4%; }
+.pair .g-item:first-child { width: 52%; }
+.pair .g-item:last-child { width: 46%; margin-top: 3.5rem; }
+.pair-b .g-item:first-child { width: 46%; margin-top: 2.5rem; }
+.pair-b .g-item:last-child { width: 52%; }
+
+.g-paper {
+  position: absolute;
+  inset: 6% 4% -4% 10%;
+  background: var(--blush) var(--grain);
+  transform: rotate(-3deg);
+  box-shadow: var(--shadow-paper);
+}
+.g-spark { width: 20px; top: -14px; right: -6px; }
+.g-heart { left: -12px; bottom: -18px; transform: rotate(-12deg); }
+
+@media (min-width: 760px) {
+  .solo-l .g-item { width: 48%; margin-left: 8%; }
+  .solo-r .g-item { width: 44%; margin-right: 10%; }
+  .solo-c .g-item { width: 52%; }
+  .solo-c .g-paper { inset: 6% 22% -4% 26%; }
+  .pair, .pair-b { justify-content: center; gap: 7%; }
+  .pair .g-item:first-child, .pair-b .g-item:last-child { width: 38%; }
+  .pair .g-item:last-child, .pair-b .g-item:first-child { width: 33%; }
+}
+
+/* Wide screens: a loose, scattered three-across spread so every photo fits on screen. */
+@media (min-width: 900px) {
+  .gallery__rows {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    column-gap: 4.5%;
+    row-gap: 4rem;
+    max-width: 1120px;
+  }
+  .g-row { display: contents; }
+  .g-paper { display: none; }
+  .gallery .g-item { width: 27%; margin: 0; }
+  .gallery .g-item.v0 { width: 28%; }
+  .gallery .g-item.v1 { width: 25%; margin-top: 3.5rem; }
+  .gallery .g-item.v2 { width: 27%; margin-top: 1.2rem; }
+  .gallery .g-item.v3 { width: 26%; margin-top: 2.4rem; }
+  .gallery .g-item.v4 { width: 28%; }
+  .gallery .g-item.v5 { width: 25%; margin-top: 4rem; }
+}

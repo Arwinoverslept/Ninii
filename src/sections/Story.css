@@ -1,0 +1,127 @@
+.story {
+  position: relative;
+  padding: clamp(5rem, 14vw, 8rem) var(--page-pad) clamp(5rem, 14vw, 8rem);
+  background: linear-gradient(180deg, var(--cream), #f3e1dc 18%, #f3e1dc 82%, var(--cream));
+  display: grid;
+  justify-items: center;
+  gap: clamp(4.5rem, 16vw, 7.5rem);
+}
+.story .section-head { margin-bottom: -1rem; }
+.page { position: relative; width: 100%; max-width: 560px; }
+
+/* ─── page 1: mounted photo on torn paper ─── */
+.torn-sheet {
+  position: relative;
+  padding: 19% 9% 15%;
+  background: var(--offwhite) var(--grain);
+  box-shadow: var(--shadow-paper);
+  transform: rotate(-1.2deg);
+  --tear: 7px;
+  -webkit-mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--tear)) 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--tear)) 51% repeat-x;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--tear)) 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--tear)) 51% repeat-x;
+}
+.mounted {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  box-shadow: 0 1px 2px rgb(91 73 67 / 0.2);
+  transform: rotate(1.5deg);
+  transition: transform 0.5s var(--ease-out);
+}
+@media (hover: hover) { .mounted:hover { transform: rotate(0.5deg) scale(1.01); } }
+.corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  background: var(--muted-rose);
+  opacity: 0.9;
+}
+.corner.tl { top: -6px; left: -6px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.corner.tr { top: -6px; right: -6px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.corner.bl { bottom: -6px; left: -6px; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.corner.br { bottom: -6px; right: -6px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.hero__bow { top: 2%; left: 50%; transform: translateX(-50%) rotate(-4deg); width: 58px; }
+.hero__s { right: 5%; bottom: 4%; width: 18px; }
+
+/* ─── page 2: two polaroids overlapping ─── */
+.page--duo { display: grid; grid-template-columns: repeat(12, 1fr); padding-bottom: 2rem; }
+.duo__a { grid-column: 1 / 9; grid-row: 1; z-index: 1; }
+.duo__b { grid-column: 6 / 13; grid-row: 1; margin-top: 42%; z-index: 2; }
+.duo__heart { left: 4%; bottom: -6px; transform: rotate(-10deg); }
+.duo__sprig { right: 2%; top: -26px; transform: rotate(16deg); width: 40px; }
+
+/* ─── page 3: shuffle deck ─── */
+.page--deck { display: grid; justify-items: center; gap: 1.4rem; }
+.deck { display: grid; width: min(74%, 330px); }
+.deck__card { grid-area: 1 / 1; align-self: center; transition: transform 0.38s var(--ease-soft), opacity 0.38s ease; }
+.deck__card.is-leaving { transform: translateX(70%) rotate(18deg); opacity: 0; }
+.deck__hint { font-size: 1.3rem; display: flex; align-items: center; gap: 0.5rem; }
+.deck__hint::before { content: '↻'; font-family: var(--font-sans); font-size: 1rem; }
+
+/* ─── page 4: photo rising from a paper pocket ─── */
+.page--peek { display: grid; justify-items: center; }
+.pocket { position: relative; width: min(78%, 360px); padding-top: 4%; overflow: hidden; }
+.pocket__photo {
+  width: 88%;
+  margin: 0 auto;
+  transform: translateY(46%) rotate(var(--rot));
+  transition: transform 1.3s var(--ease-out) 0.15s;
+}
+.page--peek.is-in .pocket__photo { transform: translateY(0) rotate(var(--rot)); }
+.pocket__front {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 30%;
+  z-index: 3;
+  background: linear-gradient(180deg, #e2b5ba, var(--rose));
+  clip-path: polygon(0 18%, 50% 0, 100% 18%, 100% 100%, 0 100%);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.25);
+  pointer-events: none;
+}
+.pocket__front::before { /* stitched edge */
+  content: '';
+  position: absolute;
+  left: 6%; right: 6%; top: 34%;
+  border-top: 1.5px dashed rgb(255 249 244 / 0.7);
+}
+.pocket__s { right: 12%; bottom: 22%; width: 18px; fill: var(--offwhite); }
+
+/* ─── page 5: contact strip (no cropping: fixed height, natural width) ─── */
+.page--film { max-width: 100vw; width: calc(100% + 2 * var(--page-pad)); }
+.film {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 20px var(--page-pad) 26px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.film::-webkit-scrollbar { display: none; }
+.film__frame {
+  flex: none;
+  scroll-snap-align: center;
+  padding: 8px 8px 22px;
+  border: 0;
+  background: var(--offwhite);
+  box-shadow: var(--shadow-photo);
+  cursor: zoom-in;
+}
+.film__frame .safe-img { height: clamp(200px, 52vw, 300px); width: auto; aspect-ratio: auto !important; min-width: 120px; }
+.film__s { top: 0; right: 10%; width: 18px; }
+
+@media (min-width: 900px) {
+  /* keep the whole mounted photo on screen */
+  .page--hero { max-width: max(320px, min(560px, 46vh)); }
+  .page--peek .pocket { width: min(78%, 330px); }
+  .page--film { width: 100%; max-width: 1000px; }
+  .film { justify-content: safe center; }
+}

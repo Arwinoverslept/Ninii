@@ -1,0 +1,32 @@
+/* ─── Theme: the only place colors, fonts and motion values are defined ─── */
+:root {
+  --rose: #d8a0a7;
+  --blush: #ebcfd0;
+  --cream: #f8f0e8;
+  --offwhite: #fff9f4;
+  --muted-rose: #9c626b;
+  --brown: #806b64;
+
+  /* derived, for readable text and the candle-lit room */
+  --ink: #5b4943;
+  --ink-soft: #806b64;
+  --rose-deep: #6b434a;
+  --rose-night: #4a2f34;
+
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --font-sans: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Bradley Hand', cursive;
+
+  --shadow-paper: 0 1px 1px rgb(91 73 67 / 0.08), 0 6px 14px -6px rgb(91 73 67 / 0.22);
+  --shadow-photo: 0 1px 2px rgb(91 73 67 / 0.12), 0 10px 22px -10px rgb(91 73 67 / 0.38);
+  --shadow-lift: 0 2px 4px rgb(91 73 67 / 0.12), 0 22px 40px -14px rgb(91 73 67 / 0.45);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.45, 0, 0.2, 1);
+
+  --page-pad: clamp(20px, 6vw, 48px);
+  --content: 1080px;
+
+  /* fine paper grain, drawn by the browser (no image download) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .38 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
